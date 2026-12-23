@@ -129,7 +129,7 @@ By default the service opens any dataset URL a client sends. To restrict it, set
 export TITILER_MULTIDIM_ALLOWED_URL_PREFIXES="s3://my-bucket/,s3://other-bucket/public/"
 ```
 
-For the CDK deployment, set `allowed_url_prefixes` in the stack's `AppSettings` (the same environment variable at synth time); it is forwarded to the Lambda. The dev deployment reads it from the `TITILER_MULTIDIM_ALLOWED_URL_PREFIXES` repository variable.
+For the CDK deployment, set `allowed_url_prefixes` in the stack's `AppSettings` (the same environment variable at synth time); it is forwarded to the Lambda. The dev deployment sets its list in `.github/workflows/deploy-dev.yml`; add a prefix there to serve a new dataset on dev.
 
 This setting covers the dataset URL only. Where an icechunk dataset's virtual chunks may point is controlled separately, below.
 
