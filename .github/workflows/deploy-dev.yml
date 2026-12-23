@@ -36,6 +36,10 @@ jobs:
       # needs no redeploy; the reader role must allow
       # secretsmanager:GetSecretValue on it.
       TITILER_MULTIDIM_EARTHDATA_SECRET_ARN: ${{ vars.EARTHDATA_SECRET_ARN }}
+      # Comma-separated URL prefixes datasets may be opened from. Unset or
+      # empty leaves the service open to any URL. The prefixes must cover the
+      # stores scripts/test_deployment.py requests, or the smoke test fails.
+      TITILER_MULTIDIM_ALLOWED_URL_PREFIXES: ${{ vars.TITILER_MULTIDIM_ALLOWED_URL_PREFIXES }}
 
     steps:
       - name: Determine branch to deploy
